@@ -27,7 +27,7 @@ export default function PortfolioBackground({ dark }: { dark: boolean }) {
         : Math.min((time - previousTime) / 1000, 0.05);
       previousTime = time;
       context.clearRect(0, 0, width, height);
-      context.fillStyle = dark ? "rgba(148, 172, 194, 0.45)" : "rgba(39, 56, 82, 0.65)";
+      context.fillStyle = "rgba(148, 172, 194, 0.45)";
 
       for (const particle of particles) {
         particle.y = (particle.y - particle.speed * elapsed / height + 1) % 1;
@@ -64,7 +64,7 @@ export default function PortfolioBackground({ dark }: { dark: boolean }) {
 
   return (
     <div className="portfolio-background" aria-hidden="true">
-      <canvas ref={canvasRef} />
+      {dark ? <canvas ref={canvasRef} /> : <div className="portfolio-sun" />}
     </div>
   );
 }
