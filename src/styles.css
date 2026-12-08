@@ -298,21 +298,32 @@ h3,
 }
 
 .hero-social {
+  border: 1px solid yellow;
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 24.2px;
   margin-top: 70px;
   color: var(--muted);
+  width: fit-content;
+  padding: 8px 16px;
+  border-radius: 8px;
 }
 
 .hero-social > span {
   color: var(--muted);
-  font-size: 9px;
-  margin-right: 7px;
+  font-size: 10.89px;
+  letter-spacing: 2.42px;
+  margin-right: 8.47px;
 }
 
 .hero-social a:hover {
   color: var(--accent);
+}
+
+:root:not(.dark) .hero-social {
+  padding: 8px 16px;
+  border: 1px solid #5a81b6;
+  border-radius: 8px;
 }
 
 .hero-visual {
@@ -1373,8 +1384,7 @@ h3,
   inset: 0;
   background:
     radial-gradient(ellipse at 15% 20%, #edeef0 0%, transparent 48%),
-    radial-gradient(ellipse at 85% 70%, #f0f0f1 0%, transparent 50%),
-    #fafafa;
+    radial-gradient(ellipse at 85% 70%, #f0f0f1 0%, transparent 50%), #fafafa;
 }
 
 .dark .portfolio-background::before {
@@ -1405,7 +1415,13 @@ h3,
   width: clamp(96px, 17vw, 230px);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle, #fff3d6, #f9cb6e 30%, #ffc86625 56%, transparent 71%);
+  background: radial-gradient(
+    circle,
+    #fff3d6,
+    #f9cb6e 30%,
+    #ffc86625 56%,
+    transparent 71%
+  );
 }
 
 .portfolio-sun::before {
@@ -1413,8 +1429,18 @@ h3,
   position: absolute;
   inset: -12%;
   border-radius: inherit;
-  background: repeating-conic-gradient(from 7deg, transparent 0deg 13deg, #e9a52c55 16deg, transparent 19deg 30deg);
-  mask-image: radial-gradient(circle, transparent 28%, #000 42%, transparent 70%);
+  background: repeating-conic-gradient(
+    from 7deg,
+    transparent 0deg 13deg,
+    #e9a52c55 16deg,
+    transparent 19deg 30deg
+  );
+  mask-image: radial-gradient(
+    circle,
+    transparent 28%,
+    #000 42%,
+    transparent 70%
+  );
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1436,20 +1462,34 @@ h3,
 }
 
 @keyframes portfolio-sun-glow {
-  from { transform: translateY(0) scale(0.96); }
-  to { transform: translateY(-12px) scale(1.06); }
+  from {
+    transform: translateY(0) scale(0.96);
+  }
+  to {
+    transform: translateY(-12px) scale(1.06);
+  }
 }
 
 @keyframes portfolio-sun-rays {
-  to { transform: rotate(1turn); }
+  to {
+    transform: rotate(1turn);
+  }
 }
 
 @keyframes light-background-drift {
-  from { transform: scale(1); }
-  to { transform: scale(1.24) translate(8%, -7%); }
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.24) translate(8%, -7%);
+  }
 }
 
 @keyframes portfolio-background-drift {
-  from { transform: scale(1); }
-  to { transform: scale(1.06) translate(-1%, 1%); }
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06) translate(-1%, 1%);
+  }
 }

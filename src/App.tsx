@@ -188,7 +188,7 @@ export default function App() {
                 rel="noopener noreferrer"
                 aria-label="GitHub"
               >
-                <Github size={18} />
+                <Github size={21.78} />
               </a>
               <a
                 href={social.linkedin}
@@ -196,10 +196,10 @@ export default function App() {
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
               >
-                <Linkedin size={18} />
+                <Linkedin size={21.78} />
               </a>
               <a href={`mailto:${social.email}`} aria-label="Email">
-                <Mail size={18} />
+                <Mail size={21.78} />
               </a>
             </div>
           </div>
