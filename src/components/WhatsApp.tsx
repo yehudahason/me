@@ -6,7 +6,8 @@ type WhatsAppProps = {
 const WhatsApp = ({ padding, fixed = true }: WhatsAppProps) => {
   return (
     <a
-      className={`whatsapp-link ${fixed ? "fixed bottom-8 right-8 " : ""} bg-green-500 p-${padding} rounded-full`}
+      className={`whatsapp-link ${fixed ? "fixed bottom-8 right-8 " : ""}bg-green-500 rounded-full`}
+      style={fixed ? { padding: `calc(var(--spacing, 0.25rem) * ${padding})` } : undefined}
       aria-label="Open WhatsApp"
       href="https://wa.me/972549229952"
     >
