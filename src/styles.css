@@ -1449,6 +1449,20 @@ h3,
   .project-art {
     height: 210px;
   }
+  .hero-social {
+    padding: 4px;
+  }
+  .hero-social-links {
+    gap: 4px;
+  }
+  .primary-btn {
+    white-space: nowrap;
+    padding: 8px;
+  }
+  .secondary-btn {
+    white-space: nowrap;
+    padding: 8px;
+  }
 }
 
 .portfolio-background {
