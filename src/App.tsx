@@ -53,6 +53,7 @@ const skills = [
   "Figma",
   "Vps",
   "Linux",
+  "Codex",
 ];
 export default function App() {
   const [dark, setDark] = useState(() => {
