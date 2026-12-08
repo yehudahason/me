@@ -7,7 +7,11 @@ const WhatsApp = ({ padding, fixed = true }: WhatsAppProps) => {
   return (
     <a
       className={`whatsapp-link ${fixed ? "fixed bottom-8 right-8 " : ""}bg-green-500 rounded-full`}
-      style={fixed ? { padding: `calc(var(--spacing, 0.25rem) * ${padding})` } : undefined}
+      style={
+        fixed
+          ? { padding: `calc(var(--spacing, 0.25rem) * ${padding})` }
+          : undefined
+      }
       aria-label="Open WhatsApp"
       href="https://wa.me/972549229952"
     >
@@ -18,9 +22,9 @@ const WhatsApp = ({ padding, fixed = true }: WhatsAppProps) => {
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        stroke-width="1.8"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
         aria-hidden="true"
       >
         <path d="M3 21l1.5-4.5a9 9 0 1 1 3 3L3 21Z" />
