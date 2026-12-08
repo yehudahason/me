@@ -19,6 +19,8 @@ import {
   X,
 } from "lucide-react";
 import { projects, type Category, type Project } from "./projects";
+import SocialHero from "./components/SocialHero";
+import WhatsApp from "./components/WhatsApp";
 
 const categories = [
   "All Projects",
@@ -28,7 +30,7 @@ const categories = [
   "Full Stack",
   // "E-commerce",
 ] as const;
-const social = {
+export const social = {
   github: "https://github.com/yehudahason",
   linkedin: "https://www.linkedin.com/in/yehuda-hason-974aa62ab/",
   email: "yehudaxt@gmail.com",
@@ -98,13 +100,14 @@ export default function App() {
   }
   return (
     <div className="site-shell">
+      <WhatsApp padding={2} />
       <PortfolioBackground dark={dark} />
       <header className="site-header">
         <div className="container nav-inner">
           <a className="brand" href="#home" onClick={closeMobile}>
-            <span className="brand-symbol">
+            {/* <span className="brand-symbol">
               Y<span>.</span>
-            </span>
+            </span> */}
             <span className="brand-separator" />
             <span className="brand-label">
               Yehuda Hason
@@ -180,28 +183,7 @@ export default function App() {
                 More about me <ArrowDown size={17} />
               </a>
             </div>
-            <div className="hero-social">
-              <span>FIND ME ON</span>
-              <a
-                href={social.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-              >
-                <Github size={21.78} />
-              </a>
-              <a
-                href={social.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-              >
-                <Linkedin size={21.78} />
-              </a>
-              <a href={`mailto:${social.email}`} aria-label="Email">
-                <Mail size={21.78} />
-              </a>
-            </div>
+            <SocialHero />
           </div>
           <div className="hero-visual" aria-hidden="true">
             <div className="hero-orbit orbit-one" />
@@ -421,30 +403,24 @@ export default function App() {
               always open to discussing new projects and opportunities.
             </p>
             <a href={`mailto:${social.email}`} className="primary-btn">
-              Let's build something <ArrowUpRight size={19} />
+              Email me <ArrowUpRight size={19} />
             </a>
             <div className="contact-bottom">
               <span>HAVE AN IDEA? LET'S MAKE IT REAL.</span>
-              <ArrowUpRight size={25} />
+              <SocialHero />
             </div>
           </div>
         </section>
       </main>
       <footer className="footer container">
         <div className="footer-brand">
-          <span>
+          {/* <span>
             Y<span>.</span>
-          </span>
+          </span> */}
           <small>Designed & developed with care.</small>
         </div>
         <p>© {new Date().getFullYear()} Yehuda Hason. All rights reserved.</p>
         <div className="footer-links">
-          <a href={social.github} target="_blank" rel="noopener noreferrer">
-            GitHub
-          </a>
-          <a href={social.linkedin} target="_blank" rel="noopener noreferrer">
-            LinkedIn
-          </a>
           <a href="#home">Back to top ↑</a>
         </div>
       </footer>
