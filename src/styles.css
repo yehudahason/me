@@ -84,6 +84,7 @@ h3,
 
 .site-shell {
   overflow: hidden;
+  isolation: isolate;
 }
 
 .site-header {
@@ -1356,4 +1357,53 @@ h3,
   .project-art {
     height: 210px;
   }
+}
+
+.portfolio-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.portfolio-background::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 15% 20%, #dbe7f5 0%, transparent 48%),
+    radial-gradient(ellipse at 85% 70%, #e6e9f7 0%, transparent 50%),
+    var(--bg);
+}
+
+.dark .portfolio-background::before {
+  background: #0f1418 url("./portfolio-background.png") center / cover no-repeat;
+}
+
+.portfolio-background canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-background::before {
+    animation: portfolio-background-drift 24s ease-in-out infinite alternate;
+  }
+
+  :root:not(.dark) .portfolio-background::before {
+    animation-name: light-background-drift;
+  }
+}
+
+@keyframes light-background-drift {
+  from { transform: scale(1); }
+  to { transform: scale(1.24) translate(8%, -7%); }
+}
+
+@keyframes portfolio-background-drift {
+  from { transform: scale(1); }
+  to { transform: scale(1.06) translate(-1%, 1%); }
 }

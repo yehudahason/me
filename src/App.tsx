@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import PortfolioBackground from "./components/PortfolioBackground";
 import ProjectCard from "./components/ProjectCard";
 import {
   ArrowDown,
@@ -97,6 +98,7 @@ export default function App() {
   }
   return (
     <div className="site-shell">
+      <PortfolioBackground dark={dark} />
       <header className="site-header">
         <div className="container nav-inner">
           <a className="brand" href="#home" onClick={closeMobile}>
