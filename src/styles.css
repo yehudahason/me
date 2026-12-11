@@ -1483,7 +1483,7 @@ h3,
 }
 
 .dark .portfolio-background::before {
-  background: #0f1418 url("./portfolio-background.png") center / cover no-repeat;
+  background: radial-gradient(ellipse at top left, #162631, transparent 60%), #0f1418;
 }
 
 :root:not(.dark) .portfolio-background::after {
@@ -1539,12 +1539,8 @@ h3,
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .portfolio-background::before {
-    animation: portfolio-background-drift 24s ease-in-out infinite alternate;
-  }
-
   :root:not(.dark) .portfolio-background::before {
-    animation-name: light-background-drift;
+    animation: light-background-drift 24s ease-in-out infinite alternate;
   }
 
   .portfolio-sun {
@@ -1577,14 +1573,5 @@ h3,
   }
   to {
     transform: scale(1.24) translate(8%, -7%);
-  }
-}
-
-@keyframes portfolio-background-drift {
-  from {
-    transform: scale(1);
-  }
-  to {
-    transform: scale(1.06) translate(-1%, 1%);
   }
 }
